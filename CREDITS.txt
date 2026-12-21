@@ -1,0 +1,17 @@
+Fernwood Bakehouse — concept demo (fictional business)
+
+Photos: Unsplash License (free for commercial use, no attribution required; credited anyway)
+https://unsplash.com/license
+Downloaded 2026-12-21. All are free (non-Unsplash+) photos. No AI-generated images.
+
+hero.jpg      / @francescamyer        / https://unsplash.com/photos/7ARN514bTuA
+dough.jpg     / @kiboka               / https://unsplash.com/photos/tOYiQxF9-Ys
+jute.jpg      / @orlovamaria          / https://unsplash.com/photos/kU7TkW9FIJY
+croissant.jpg / @picoftasty           / https://unsplash.com/photos/m9pzwmxm2rk
+sliced.jpg    / @victoriakosmo        / https://unsplash.com/photos/IUk1S6n2s0o
+tarts.jpg     / @ulysse_pcl           / https://unsplash.com/photos/1WmlAiYgnoI
+coffee.jpg    / @dafidvor             / https://unsplash.com/photos/12z0NP3X3LI
+shelf.jpg     / @blsnki               / https://unsplash.com/photos/go3DT3PpIw4
+
+Fonts: Fraunces, Instrument Sans (SIL Open Font License, via Google Fonts)
+Scripts: Lenis 1.3.32 (MIT)

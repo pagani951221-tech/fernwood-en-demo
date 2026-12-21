@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en" class="pre">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fernwood Bakehouse — Concept demo</title>
+<meta name="description" content="Concept demo website for a fictional neighbourhood bakery. Not a real business.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4EDE3">
+<script>try{if(sessionStorage.getItem('fw-intro'))document.documentElement.classList.add('seen')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/hero.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="intro" aria-hidden="true">
+  <div class="intro-in">
+    <svg class="intro-wheat" viewBox="0 0 60 120" width="46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path pathLength="1" d="M30 118V18"/><path pathLength="1" d="M30 40c-10-2-16-10-16-20 10 2 16 10 16 20zm0 0c10-2 16-10 16-20-10 2-16 10-16 20zM30 64c-10-2-16-10-16-20 10 2 16 10 16 20zm0 0c10-2 16-10 16-20-10 2-16 10-16 20zM30 88c-10-2-16-10-16-20 10 2 16 10 16 20zm0 0c10-2 16-10 16-20-10 2-16 10-16 20z"/></svg>
+    <p class="intro-mark"><span>Fernwood</span></p>
+    <p class="intro-sub"><span>Bakehouse · Concept demo</span></p>
+  </div>
+</div>
+<div class="progress" aria-hidden="true"><i></i></div>
+<div class="cursor hide" aria-hidden="true"><i class="c-dot"></i><i class="c-ring"><span>View</span></i></div>
+
+<header class="nav">
+  <a class="brand" href="#top">Fernwood<em>Bakehouse</em></a>
+  <nav aria-label="Main">
+    <a href="#bread">Our bread</a>
+    <a href="#planner">Oven times</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn-sm mag" href="#planner">Plan a visit</a>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="dot"></span>Concept demo · fictional bakery</p>
+      <h1 class="lines">
+        <span><span>Slow bread,</span></span>
+        <span><span><em>baked</em> before</span></span>
+        <span><span>sunrise.</span></span>
+      </h1>
+      <p class="lead reveal">Sourdough, croissants and good coffee from one small neighbourhood oven. Fresh every morning until we sell out.</p>
+      <div class="cta reveal">
+        <a class="btn mag" href="#planner">When is it warm?</a>
+        <a class="link" href="#bread">The 48-hour loaf ↓</a>
+      </div>
+    </div>
+    <figure class="hero-img">
+      <img src="img/hero.jpg" alt="Hands lifting a round sourdough loaf onto a wooden board" width="1400" height="1942" fetchpriority="high">
+      <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#circ">OUT OF THE OVEN · EVERY MORNING · OUT OF THE OVEN · EVERY MORNING ·</textPath></text></svg>
+    </figure>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Flour</span><i>✳</i><span>Water</span><i>✳</i><span>Salt</span><i>✳</i><span>Time</span><i>✳</i><span>Flour</span><i>✳</i><span>Water</span><i>✳</i><span>Salt</span><i>✳</i><span>Time</span><i>✳</i>
+    </div>
+  </div>
+
+  <!-- PINNED STORY: the 48-hour loaf -->
+  <section class="loaf" id="bread" aria-label="How a loaf is made">
+    <div class="loaf-pin">
+      <div class="loaf-head">
+        <p class="eyebrow">The 48-hour loaf</p>
+        <p class="clock" aria-hidden="true"><span class="clock-h">00</span><small>hours</small></p>
+        <div class="loaf-bar" aria-hidden="true"><i></i></div>
+      </div>
+      <div class="loaf-stages">
+        <article class="stage on"><b>Hour 0</b><h2>Mix &amp; ferment</h2><p>Flour, water and a 12-year-old starter. Then we leave it alone for a full day.</p></article>
+        <article class="stage"><b>Hour 24</b><h2>Shape &amp; rest</h2><p>Every loaf is shaped by hand and rests overnight in a cool room. Slow is where the flavour comes from.</p></article>
+        <article class="stage"><b>Hour 48</b><h2>Bake at dawn</h2><p>Into a hot stone oven at 4am. On the shelf, still crackling, by 7.</p></article>
+      </div>
+      <div class="loaf-photos">
+        <figure class="lp"><img src="img/dough.jpg" alt="Baker kneading dough on a floured table" width="1100" height="734" loading="lazy"></figure>
+        <figure class="lp"><img src="img/jute.jpg" alt="Shaped round loaves resting on linen" width="1100" height="1650" loading="lazy"></figure>
+        <figure class="lp"><img src="img/sliced.jpg" alt="Sliced baked loaf next to a bread knife" width="1100" height="1650" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="sec-head">
+      <p class="eyebrow">On the shelf</p>
+      <h2 class="lines"><span><span>Four things</span></span><span><span><em>we never skip.</em></span></span></h2>
+      <p class="note">Sample items and prices for this demo.</p>
+    </div>
+    <div class="cards">
+      <button class="card reveal zoomable" data-full="img/jute.jpg" aria-label="Enlarge photo: Country sourdough">
+        <span class="card-img"><img src="img/jute.jpg" alt="" width="1100" height="1650" loading="lazy"></span>
+        <span class="card-body"><span class="h3">Country sourdough</span><span class="p">Crackly crust, open crumb, 800g.</span><span class="price">$9</span></span>
+      </button>
+      <button class="card reveal zoomable" data-full="img/croissant.jpg" aria-label="Enlarge photo: Butter croissant">
+        <span class="card-img"><img src="img/croissant.jpg" alt="" width="1100" height="880" loading="lazy"></span>
+        <span class="card-body"><span class="h3">Butter croissant</span><span class="p">Three days of folding butter into dough.</span><span class="price">$5</span></span>
+      </button>
+      <button class="card reveal zoomable" data-full="img/sliced.jpg" aria-label="Enlarge photo: Seeded baguette">
+        <span class="card-img"><img src="img/sliced.jpg" alt="" width="1100" height="1650" loading="lazy"></span>
+        <span class="card-body"><span class="h3">Seeded baguette</span><span class="p">Sesame, poppy and sunflower.</span><span class="price">$6</span></span>
+      </button>
+      <button class="card reveal zoomable" data-full="img/tarts.jpg" aria-label="Enlarge photo: Seasonal fruit tart">
+        <span class="card-img"><img src="img/tarts.jpg" alt="" width="1100" height="1650" loading="lazy"></span>
+        <span class="card-body"><span class="h3">Seasonal fruit tart</span><span class="p">Fridays to Sundays only.</span><span class="price">$7</span></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- PLANNER (interactive) -->
+  <section class="planner" id="planner">
+    <div class="sec-head">
+      <p class="eyebrow">Oven times</p>
+      <h2 class="lines"><span><span>When is it</span></span><span><span><em>still warm?</em></span></span></h2>
+      <p class="note">Pick a bake and a day. Sample schedule for this demo.</p>
+    </div>
+    <div class="pl">
+      <div class="pl-pick">
+        <fieldset>
+          <legend>1. Pick a bake</legend>
+          <div class="chips" id="pl-item">
+            <button type="button" class="chip" aria-pressed="true" data-v="sourdough">Sourdough</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="croissant">Croissant</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="baguette">Baguette</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="tart">Fruit tart</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Pick a day</legend>
+          <div class="chips days" id="pl-day">
+            <button type="button" class="chip" aria-pressed="false" data-v="1">Mon</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="2">Tue</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="3">Wed</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="4">Thu</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="5">Fri</button>
+            <button type="button" class="chip" aria-pressed="true" data-v="6">Sat</button>
+            <button type="button" class="chip" aria-pressed="false" data-v="0">Sun</button>
+          </div>
+        </fieldset>
+      </div>
+      <div class="pl-out" aria-live="polite">
+        <p class="pl-label">Out of the oven</p>
+        <p class="pl-time"><span id="pl-time">8:00</span><small id="pl-ampm">am</small></p>
+        <p class="pl-msg" id="pl-msg"></p>
+        <ol class="pl-line" id="pl-line"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCATTER GALLERY -->
+  <section class="scatter" aria-label="Morning at Fernwood">
+    <div class="scatter-pin">
+      <h2 class="scatter-title">A morning<br><em>at Fernwood</em></h2>
+      <button class="sp zoomable" data-full="img/coffee.jpg" aria-label="Enlarge photo: latte and croissant by the window"><img src="img/coffee.jpg" alt="" width="1100" height="1650" loading="lazy"></button>
+      <button class="sp zoomable" data-full="img/shelf.jpg" aria-label="Enlarge photo: pastry shelves"><img src="img/shelf.jpg" alt="" width="1100" height="734" loading="lazy"></button>
+      <button class="sp zoomable" data-full="img/croissant.jpg" aria-label="Enlarge photo: croissants"><img src="img/croissant.jpg" alt="" width="1100" height="880" loading="lazy"></button>
+      <button class="sp zoomable" data-full="img/tarts.jpg" aria-label="Enlarge photo: fruit tarts"><img src="img/tarts.jpg" alt="" width="1100" height="1650" loading="lazy"></button>
+      <button class="sp zoomable" data-full="img/dough.jpg" aria-label="Enlarge photo: kneading dough"><img src="img/dough.jpg" alt="" width="1100" height="734" loading="lazy"></button>
+      <p class="scatter-hint">Tap a photo to enlarge</p>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <p class="eyebrow">Reviews</p>
+    <div class="review-slot reveal">
+      <p>Your real Google reviews can appear here.</p>
+      <small>This demo shows no reviews, because the bakery isn’t real.</small>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="sec-head">
+      <p class="eyebrow">Visit</p>
+      <h2 class="lines"><span><span>Come early,</span></span><span><span><em>the croissants go fast.</em></span></span></h2>
+    </div>
+    <div class="visit-grid">
+      <div class="reveal">
+        <p class="open-now" id="open-now"><i></i><span>Checking…</span></p>
+        <dl class="hours">
+          <div data-d="2,3,4,5"><dt>Tue – Fri</dt><dd>7:00 – 15:00</dd></div>
+          <div data-d="6,0"><dt>Sat – Sun</dt><dd>8:00 – 14:00</dd></div>
+          <div data-d="1"><dt>Monday</dt><dd>Closed</dd></div>
+        </dl>
+      </div>
+      <div class="address reveal">
+        <p class="addr">12 Example Lane<br>Fernwood <span class="tag">concept address</span></p>
+        <p>Pre-order whole loaves by 6pm the day before. Pick up from opening time.</p>
+        <a class="btn mag" href="#planner">Check oven times</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-brand">Fernwood<em>Bakehouse</em></p>
+  <p><strong>Concept demo — not a real business.</strong> Name, address, hours, menu, schedule and prices are sample content.</p>
+  <p>Photos from <a href="https://unsplash.com">Unsplash</a> (see CREDITS.txt). Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
+</footer>
+
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged photo">
+  <img alt="" id="lb-img">
+  <button class="lb-close" type="button" aria-label="Close">×</button>
+</dialog>
+
+<script src="lenis.min.js" defer></script>
+<script src="smooth.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="planner.js" defer></script>
+<script src="perf.js" defer></script>
+</body>
+</html>
