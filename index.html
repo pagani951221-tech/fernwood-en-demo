@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Fernwood Bakehouse | Bread this week, days and oven times (fictional demo)</title>
 <meta name="description" content="Demo website for a fictional neighbourhood bakery: which bread is baked on which day, when it leaves the oven, prices, allergens and how to order. Not a real business.">
 <meta name="robots" content="noindex">
@@ -10,13 +10,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<p class="bar" id="bar" inert><b>Fernwood Bakehouse</b> <a href="#visit">Order and hours</a></p>
 <main id="main">
   <div class="front">
-    <img class="front-photo" src="img/hero.jpg" alt="Hands setting a round dark loaf on a wooden board covered with linen" width="1400" height="1942" fetchpriority="high">
+    <picture class="front-photo">
+      <source media="(max-width:640px)" srcset="img/m-hero.jpg" width="1080" height="834">
+      <img src="img/hero.jpg" alt="Hands setting a round dark loaf on a wooden board covered with linen" width="1400" height="1942" fetchpriority="high">
+    </picture>
     <div class="front-list">
       <header>
         <p class="brand">Fernwood Bakehouse <span>Fictional demo</span></p>
@@ -28,23 +33,28 @@
         <thead></thead>
         <tbody></tbody>
       </table>
+      <div class="pages phone" id="pages" tabindex="-1"></div>
       <div class="detail" id="detail" aria-live="polite"></div>
       <p class="note">Times are when the first batch comes out of the oven. Prices and times are samples for this demo. <a href="#inside">Ingredients and allergens</a> are further down.</p>
     </div>
   </div>
 
   <section class="how">
-    <img src="img/dough.jpg" alt="Hand pressing dough on a floured table next to a rolling pin" width="1100" height="734" loading="lazy">
+    <picture>
+      <source media="(max-width:640px)" srcset="img/m-dough.jpg" width="917" height="734">
+      <img src="img/dough.jpg" alt="Hand pressing dough on a floured table next to a rolling pin" width="1100" height="734" loading="lazy">
+    </picture>
     <div>
-      <h2>How the sourdough is made</h2>
+      <h2>How the sourdough is&nbsp;made</h2>
       <p>The sourdough on Saturday’s shelf was started on Thursday. We feed the starter in the morning, mix the dough after lunch with 75 percent water, and fold it by hand every half hour until closing time.</p>
       <p>It spends Friday in the cold room, which is where the sour taste comes from. The ovens go on at four and the loaves are baked straight on the stone, 45 minutes for the round ones. We bake them darker than most shops do. If you prefer a pale crust, ask, and we will pick one from the front of the oven.</p>
     </div>
   </section>
 
   <section class="inside" id="inside">
-    <h2>What is in each bread</h2>
+    <h2>What is in each&nbsp;bread</h2>
     <p>Everything is made in one room, so we cannot promise that anything is free of wheat, nuts, sesame, milk or egg.</p>
+    <p class="phone">Tap a bread for its ingredients, weight and how long it keeps.</p>
     <table class="allergens">
       <thead><tr><th scope="col">Bread</th><th scope="col">Weight</th><th scope="col">Made with</th><th scope="col">Wheat</th><th scope="col">Rye</th><th scope="col">Milk</th><th scope="col">Egg</th><th scope="col">Nuts</th><th scope="col">Sesame</th><th scope="col">Keeps</th></tr></thead>
       <tbody id="allergens"></tbody>
@@ -65,6 +75,7 @@
       <p>We slice loaves on request, thick or thin. A loaf that is still warm cannot be sliced, so allow an hour from the times above.</p>
     </div>
     <div>
+      <img class="phone" src="img/m-coffee.jpg" alt="Flat white and a croissant on a wooden counter by the window" width="1080" height="1286" loading="lazy">
       <h2>Opening hours</h2>
       <table class="hours">
         <tr data-d="1"><th scope="row">Monday</th><td>Closed</td></tr>
@@ -80,6 +91,7 @@
   <p><strong>Fernwood Bakehouse is a fictional demo, not a real bakery.</strong> The name, address, phone number, hours, breads, times and prices are samples.</p>
   <p>Photos from <a href="https://unsplash.com">Unsplash</a>, listed in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
-<script src="planner.js?v=2" defer></script>
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-name"></dialog>
+<script src="planner.js?v=3" defer></script>
 </body>
 </html>
