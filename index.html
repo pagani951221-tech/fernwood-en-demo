@@ -1,97 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no3d">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.remove("no3d")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Fernwood Bakehouse | Bread this week, days and oven times (fictional demo)</title>
-<meta name="description" content="Demo website for a fictional neighbourhood bakery: which bread is baked on which day, when it leaves the oven, prices, allergens and how to order. Not a real business.">
+<title>Fernwood Bakehouse | Sourdough bread, baked Tuesday to Sunday (fictional demo)</title>
+<meta name="description" content="Demo website for a fictional neighbourhood bakery. Cut the loaf open, see how it is made, and find out which bread leaves the oven when. Not a real business.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F1F2F0">
+<meta name="theme-color" content="#D3DEE6">
+<meta name="color-scheme" content="only light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@400..700&display=swap" rel="stylesheet">
+<script>setTimeout(()=>{const f=document.getElementById('gf');if(f&&!f.sheet){const n=f.cloneNode();n.media='print';n.onload=()=>n.media='all';f.replaceWith(n)}},1200)</script><link id="gf" href="https://fonts.googleapis.com/css2?family=Bitter:wght@400..700&display=swap" rel="stylesheet">
+<link rel="preload" href="m/loaf.bin" as="fetch" crossorigin>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<p class="bar" id="bar" inert><b>Fernwood Bakehouse</b> <a href="#visit">Order and hours</a></p>
+<a class="skip" href="#week">Skip to this week’s bread</a>
+<header class="top"><a class="brand" href="#main">Fernwood Bakehouse <span>Fictional demo</span></a><nav aria-label="Main"><a href="#week">This week</a><a href="#hours">Hours</a><a class="go" href="#order">Order</a></nav></header>
+
 <main id="main">
-  <div class="front">
-    <picture class="front-photo">
-      <source media="(max-width:640px)" srcset="img/m-hero.jpg" width="1080" height="834">
-      <img src="img/hero.jpg" alt="Hands setting a round dark loaf on a wooden board covered with linen" width="1400" height="1942" fetchpriority="high">
-    </picture>
-    <div class="front-list">
-      <header>
-        <p class="brand">Fernwood Bakehouse <span>Fictional demo</span></p>
-        <p class="open" id="open-now"><a href="#visit">12 Example Lane, open Tuesday to Sunday</a></p>
-      </header>
-      <h1>Bread this week</h1>
-      <div class="days" id="days" role="group" aria-label="Choose a day"></div>
-      <table class="week" id="week">
-        <thead></thead>
-        <tbody></tbody>
-      </table>
-      <div class="pages phone" id="pages" tabindex="-1"></div>
-      <div class="detail" id="detail" aria-live="polite"></div>
-      <p class="note">Times are when the first batch comes out of the oven. Prices and times are samples for this demo. <a href="#inside">Ingredients and allergens</a> are further down.</p>
-    </div>
+<section class="stage" aria-label="How the sourdough is made">
+  <div class="pin">
+    <canvas id="c" role="img" aria-label="A large sourdough loaf with flour rings and a dark raised ear. It can be cut open."></canvas>
+    <picture class="still on" style="--x:-.013;--y:.133;--g:211,222,230"><source media="(max-aspect-ratio:19/20)" srcset="img/s0-m.webp"><img src="img/s0.webp" alt="" width="2160" height="1200" fetchpriority="high"></picture>
+    <picture class="still" style="--x:.14;--y:.06;--g:211,222,230"><source media="(max-aspect-ratio:19/20)" srcset="img/s1-m.webp"><img src="img/s1.webp" alt="" width="2160" height="1200" loading="lazy" fetchpriority="low"></picture>
+    <picture class="still" style="--x:.15;--y:.062;--g:211,222,230"><source media="(max-aspect-ratio:19/20)" srcset="img/s2-m.webp"><img src="img/s2.webp" alt="" width="2160" height="1200" loading="lazy" fetchpriority="low"></picture>
+    <picture class="still" style="--x:.17;--y:.08;--g:211,222,230"><source media="(max-aspect-ratio:19/20)" srcset="img/s3-m.webp"><img src="img/s3.webp" alt="" width="2160" height="1200" loading="lazy" fetchpriority="low"></picture>
+    <picture class="still" style="--x:.135;--y:.085;--g:211,222,230"><source media="(max-aspect-ratio:19/20)" srcset="img/s4-m.webp"><img src="img/s4.webp" alt="" width="2160" height="1200" loading="lazy" fetchpriority="low"></picture>
+    <picture class="still" style="--x:.22;--y:.15;--g:240,219,196"><source media="(max-aspect-ratio:19/20)" srcset="img/s5-m.webp"><img src="img/s5.webp" alt="" width="2160" height="1200" loading="lazy" fetchpriority="low"></picture>
+    <picture class="still" style="--x:.125;--y:.03;--g:211,222,230"><source media="(max-aspect-ratio:19/20)" srcset="img/s6-m.webp"><img src="img/s6.webp" alt="" width="2160" height="1200" loading="lazy" fetchpriority="low"></picture>
+    <div class="say s0 on"><h1><span>Sourdough bread,</span> <span>baked Tuesday to Sunday</span></h1><div><p>Draw a line across the loaf to cut it open.</p><button id="slice" type="button">Slice it</button></div></div>
+    <div class="say s1"><h2>Flour and water</h2><p>Wheat, a little rye, water and salt. Three parts water to four parts flour.</p></div>
+    <div class="say s2"><h2>Folded by hand</h2><p>Every half hour until closing time. The bubbles are the starter at work.</p></div>
+    <div class="say s3"><h2>A day in the cold</h2><p>It rests in a cane basket. The sour taste comes from here.</p></div>
+    <div class="say s4"><h2>One cut</h2><p>The basket leaves its rings in the flour. The cut decides where the loaf opens.</p></div>
+    <div class="say s5"><h2>45 minutes on the stone</h2><p>The ovens go on at four. We bake it darker than most shops do.</p></div>
+    <div class="say s6"><h2>Sliced thick or thin</h2><p>Ask at the counter. A warm loaf needs an hour first.</p></div>
   </div>
+</section>
 
-  <section class="how">
-    <picture>
-      <source media="(max-width:640px)" srcset="img/m-dough.jpg" width="917" height="734">
-      <img src="img/dough.jpg" alt="Hand pressing dough on a floured table next to a rolling pin" width="1100" height="734" loading="lazy">
-    </picture>
-    <div>
-      <h2>How the sourdough is&nbsp;made</h2>
-      <p>The sourdough on Saturday’s shelf was started on Thursday. We feed the starter in the morning, mix the dough after lunch with 75 percent water, and fold it by hand every half hour until closing time.</p>
-      <p>It spends Friday in the cold room, which is where the sour taste comes from. The ovens go on at four and the loaves are baked straight on the stone, 45 minutes for the round ones. We bake them darker than most shops do. If you prefer a pale crust, ask, and we will pick one from the front of the oven.</p>
-    </div>
-  </section>
+<section id="week" class="week">
+  <h2>Bread this week</h2>
+  <div class="days" id="days" role="group" aria-label="Choose a day"></div>
+  <table id="bakes" aria-live="polite">
+    <caption></caption>
+    <thead><tr><th scope="col">Out at</th><th scope="col">Bread</th><th scope="col">Made with</th><th scope="col">Keeps</th><th scope="col">Price</th></tr></thead>
+    <tbody></tbody>
+  </table>
+  <noscript><p>The list needs JavaScript. Baked every open day: country sourdough, plain and seeded baguettes, butter croissants.</p></noscript>
+  <p id="off"></p>
+  <p class="note">Times are for the first batch. Allergens are in bold. Everything is made in one room, so we cannot promise that anything is free of wheat, nuts, sesame, milk or egg. Prices and times are samples for this demo.</p>
+</section>
 
-  <section class="inside" id="inside">
-    <h2>What is in each&nbsp;bread</h2>
-    <p>Everything is made in one room, so we cannot promise that anything is free of wheat, nuts, sesame, milk or egg.</p>
-    <p class="phone">Tap a bread for its ingredients, weight and how long it keeps.</p>
-    <table class="allergens">
-      <thead><tr><th scope="col">Bread</th><th scope="col">Weight</th><th scope="col">Made with</th><th scope="col">Wheat</th><th scope="col">Rye</th><th scope="col">Milk</th><th scope="col">Egg</th><th scope="col">Nuts</th><th scope="col">Sesame</th><th scope="col">Keeps</th></tr></thead>
-      <tbody id="allergens"></tbody>
+<section id="order" class="order">
+  <img src="img/half.webp" alt="Half a sourdough loaf, cut side to the front, with large uneven holes and a dark crust" width="1264" height="1020" loading="lazy">
+  <div>
+    <h2>Order ahead</h2>
+    <p>Order by six the evening before and we put your bread aside with your name on it. Rye needs two days.</p>
+    <p class="tel">(555) 010-0136 <small>sample number</small></p>
+    <p>Pay when you collect. If you have not come by an hour before closing, we ring you.</p>
+  </div>
+</section>
+
+<section id="hours" class="hours">
+  <div>
+    <h2>Opening hours</h2>
+    <table>
+      <tr data-d="1"><th scope="row">Monday</th><td>Closed</td></tr>
+      <tr data-d="2,3,4,5"><th scope="row">Tuesday to Friday</th><td>7 am to 3 pm</td></tr>
+      <tr data-d="6,0"><th scope="row">Saturday and Sunday</th><td>8 am to 2 pm</td></tr>
     </table>
-  </section>
-
-  <section class="shelf">
-    <img src="img/shelf.jpg" alt="Glass bakery case with rolls, buns, twisted bread and baguettes on wooden shelves" width="1100" height="734" loading="lazy">
-    <img src="img/croissant.jpg" alt="Two croissants on a slate board with icing sugar falling on them" width="1100" height="880" loading="lazy">
-    <img src="img/coffee.jpg" alt="Flat white and a croissant on a wooden counter by the window" width="1100" height="1650" loading="lazy">
-  </section>
-
-  <section class="visit" id="visit">
-    <div>
-      <h2>Ordering ahead</h2>
-      <p>Order by six the evening before and we put your bread aside with your name on it. Ring (555) 010-0136, which is a sample number, or tell whoever is at the counter. Rye needs two days’ notice because the tins are only filled once.</p>
-      <p>You pay when you collect. If you have not come by an hour before closing, we ring you, and after that the bread goes back on the shelf.</p>
-      <p>We slice loaves on request, thick or thin. A loaf that is still warm cannot be sliced, so allow an hour from the times above.</p>
-    </div>
-    <div>
-      <img class="phone" src="img/m-coffee.jpg" alt="Flat white and a croissant on a wooden counter by the window" width="1080" height="1286" loading="lazy">
-      <h2>Opening hours</h2>
-      <table class="hours">
-        <tr data-d="1"><th scope="row">Monday</th><td>Closed</td></tr>
-        <tr data-d="2,3,4,5"><th scope="row">Tuesday to Friday</th><td>7 am to 3 pm</td></tr>
-        <tr data-d="6,0"><th scope="row">Saturday and Sunday</th><td>8 am to 2 pm</td></tr>
-      </table>
-      <address>12 Example Lane, Fernwood (made-up address). There are eight stools at the window and coffee until an hour before we close.</address>
-    </div>
-  </section>
+    <address>12 Example Lane, Fernwood (made-up address). Eight stools at the window, and coffee until an hour before we close.</address>
+  </div>
+  <img src="img/coffee.jpg" alt="Flat white and a croissant on a wooden counter by the window" width="1100" height="1650" loading="lazy">
+</section>
 </main>
 
 <footer>
-  <p><strong>Fernwood Bakehouse is a fictional demo, not a real bakery.</strong> The name, address, phone number, hours, breads, times and prices are samples.</p>
-  <p>Photos from <a href="https://unsplash.com">Unsplash</a>, listed in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
+  <p><strong>Fernwood Bakehouse is a fictional demo, not a real bakery.</strong> The name, address, phone number, hours, breads, times and prices are samples. The loaf is a 3D model made for this page. Photo from <a href="https://unsplash.com">Unsplash</a>, listed in CREDITS.txt. Website by <a href="https://heipisinging.com/shop">heipisinging.com</a>.</p>
 </footer>
-<dialog class="sheet" id="sheet" aria-labelledby="sheet-name"></dialog>
-<script src="planner.js?v=3" defer></script>
+<script src="lenis.min.js"></script><script src="smooth.js"></script>
+<script src="planner.js?v=11"></script>
+<script src="scene.js?v=11" defer></script>
 </body>
 </html>

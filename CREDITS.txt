@@ -1,5 +1,10 @@
 Fernwood Bakehouse: fictional demo
 
+3D loaf, dough, basket and razor: made for this page (src/loaf5.py shapes the loaf, src/dough5.py the dough, src/light5.py works out their light in Blender Cycles, src/make.py and src/dough.py pack them, src/scene.js does the rest). Not a scan, not AI-made.
+Light: the reflections come from "photo_studio_loft_hall" by Poly Haven, CC0. https://polyhaven.com/a/photo_studio_loft_hall
+Code: three.js, MIT licence. https://threejs.org   Lenis (smooth scrolling), MIT licence. https://github.com/darkroomengineering/lenis
+The page shows one photo, coffee.jpg. The other photos below belong to the earlier version and are no longer shown.
+
 Photos: Unsplash License (free for commercial use, no attribution required; credited anyway)
 https://unsplash.com/license
 Downloaded 2026-12-21. All are free (non-Unsplash+) photos. No AI-generated images.
