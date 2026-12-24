@@ -19,3 +19,13 @@ coffee.jpg    / @dafidvor             / https://unsplash.com/photos/12z0NP3X3LI
 shelf.jpg     / @blsnki               / https://unsplash.com/photos/go3DT3PpIw4
 
 Font: Bitter (SIL Open Font License, via Google Fonts)
+
+Photo version (s-photo.html), photographs in ph/: Unsplash, Unsplash License (https://unsplash.com/license), downloaded 2026-12-24
+window /           https://unsplash.com/photos/NPYmhef4kX4
+linen  /           https://unsplash.com/photos/mha2dvydACg
+dust   /           https://unsplash.com/photos/2HMPWWifKrs
+dough  / @kiboka / https://unsplash.com/photos/tOYiQxF9-Ys
+shape  /           https://unsplash.com/photos/aNz2IU0WCAg
+oven   /           https://unsplash.com/photos/1l2qWh-W5AU
+slices /           https://unsplash.com/photos/H_PXix_4Bwc
+They are cropped; plain backgrounds are widened, and some subjects are also used as a cut-out in front of the words. ph/crust.webp is made from the crust in slices. No AI-generated images.

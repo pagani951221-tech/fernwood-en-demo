@@ -1,0 +1,49 @@
+/* photo version, shared. --n = number of pictures less one; --bh = height of the panel at the bottom, 0px = words lie on the picture */
+.photo .pv{position:relative;overflow:clip;padding:0;margin:0;height:calc(100vh + var(--n)*64vh);height:calc(100svh + var(--n)*64svh);display:flex;flex-direction:column}
+/* 60px more than the screen: no gap when the phone hides its address bar; the margin keeps it in place at the last picture */
+.pw{position:sticky;top:0;flex:none;margin-bottom:-60px;height:calc(100vh - var(--bh,0px) + 60px);height:calc(100svh - var(--bh,0px) + 60px);overflow:clip;container-type:size;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.photo .skip{position:absolute;left:-999px}.photo .skip:focus{left:8px;top:8px;z-index:30;padding:12px 16px;background:#fff;color:#111}
+.ps{position:absolute;inset:0;overflow:hidden;visibility:hidden;isolation:isolate;background:var(--w,#999)}.ps.on{visibility:visible}
+.ps img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;color:transparent;-webkit-user-drag:none}
+.cut{pointer-events:none}
+/* words: place and size in cqw/cqh, the m ones for phones; --b counts from the visible lower edge */
+.pt{position:absolute;margin:0;color:var(--k,#fff);white-space:nowrap;left:var(--x,auto);right:var(--r,auto);top:var(--y,auto);bottom:calc(var(--b,auto) + 60px);font-size:var(--s)}.pt span{display:block}
+.fx{position:absolute;inset:0;z-index:3;pointer-events:none}.fx .fxl{position:absolute;overflow:hidden;will-change:transform}.fx .fxh{position:absolute;inset:0;will-change:transform}
+.pb{position:sticky;bottom:0;z-index:5;margin-top:auto;height:var(--bh,0px)}
+.py>*{position:absolute;opacity:0;visibility:hidden;transition:opacity .18s,visibility 0s .18s}.py>.on{opacity:1;visibility:visible;transition:opacity .45s .3s}
+.pn{display:flex}.pn button{min-width:44px;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
+/* the strip that leads to the other version */
+.ver{display:flex;align-items:center;gap:2px;height:44px;border-radius:0;padding:0 var(--vg,20px);background:var(--vb,#fff);color:var(--vk,#222);font-size:15px;line-height:1}
+/* many sites hide their nav links on phones; this strip must stay */
+.photo nav.ver a{display:inline-flex}.ver span{margin-right:auto}.ver a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:inherit;text-decoration:none}.ver a:last-child{margin-right:-10px}.ver a[aria-current]{font-weight:var(--vw,600);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}.ver a:hover{text-decoration:underline;text-underline-offset:7px}
+@media(max-aspect-ratio:1/1){.photo .pv{height:calc(100vh + var(--n)*70vh);height:calc(100svh + var(--n)*70svh)}.pt{left:var(--mx,auto);right:var(--mr,auto);top:var(--my,auto);bottom:calc(var(--mb,auto) + 60px);font-size:var(--ms)}}
+/* tablets held upright, and phones held sideways: the same words, smaller */
+@media(max-aspect-ratio:1/1) and (min-width:600px){.pt{font-size:calc(var(--ms)*.76)}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.pt{font-size:calc(var(--s)*.68)}.ps:first-child .pt{top:max(var(--y),68px)}}
+
+/* ── Fernwood: photos */
+body{--vb:#fff;--vk:var(--ink);--vg:var(--pad)}
+.photo .top{position:absolute;inset:44px 0 auto;background:none;box-shadow:none;color:var(--hk)}.photo .brand span{color:inherit}
+.pt{font-weight:700;letter-spacing:-.045em;line-height:.92}
+.pt.s{font-weight:400;letter-spacing:-.005em;line-height:1.38;font-size:clamp(1.2rem,1.75cqw,2rem)}
+.sh::after{content:"";position:absolute;inset:0;background:linear-gradient(56deg,rgba(28,16,8,.88),rgba(28,16,8,.48) 42%,transparent 68%);pointer-events:none}
+.ps .pt{z-index:1}
+/* an oven timer: six stops round the dial, the hand turns to the one you see */
+.dial{position:absolute;right:3vw;bottom:5svh;width:188px;height:188px;border-radius:50%;background:radial-gradient(circle,#fff 0 30%,#F6F1EA 31% 100%);box-shadow:0 0 0 1px rgba(43,32,25,.12),0 14px 30px rgba(28,16,8,.34);display:block}
+.dial button{--r:66px;position:absolute;left:calc(50% - 23px);top:calc(50% - 23px);width:46px;height:46px;border-radius:50%;transform:translate(calc(var(--c)*var(--r)),calc(var(--s)*var(--r)));transition:transform .4s cubic-bezier(.2,.8,.3,1)}
+.dial button:nth-of-type(1){--c:0;--s:-1}.dial button:nth-of-type(2){--c:.866;--s:-.5}.dial button:nth-of-type(3){--c:.866;--s:.5}.dial button:nth-of-type(4){--c:0;--s:1}.dial button:nth-of-type(5){--c:-.866;--s:.5}.dial button:nth-of-type(6){--c:-.866;--s:-.5}
+.dial img{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 1px rgba(43,32,25,.18)}
+.dial [aria-pressed=true]{transform:translate(calc(var(--c)*var(--r)),calc(var(--s)*var(--r))) scale(1.24)}.dial [aria-pressed=true] img{box-shadow:0 0 0 2.5px #fff,0 0 0 4.5px #A8541C}
+@media(hover:hover){.dial button:not([aria-pressed=true]):hover{transform:translate(calc(var(--c)*var(--r)),calc(var(--s)*var(--r))) scale(1.1)}}
+.dial i{position:absolute;left:calc(50% - 3px);top:calc(50% - 34px);width:6px;height:44px;border-radius:3px;background:#A8541C;transform-origin:50% 34px;transition:transform .8s cubic-bezier(.5,1.4,.5,1)}
+.dial i::after{content:"";position:absolute;left:-5px;top:26px;width:16px;height:16px;border-radius:50%;background:#A8541C}
+[data-i="1"] .dial i{transform:rotate(60deg)}[data-i="2"] .dial i{transform:rotate(120deg)}[data-i="3"] .dial i{transform:rotate(180deg)}[data-i="4"] .dial i{transform:rotate(240deg)}[data-i="5"] .dial i{transform:rotate(300deg)}
+.pv{--cr:url(ph/crust.webp)}.lens{position:absolute;will-change:transform}
+.photo .order{align-items:stretch}.photo .order img{width:100%;height:100%;min-height:min(80vh,56vw);margin:0;object-fit:cover}.photo .order>div{padding-left:clamp(28px,5vw,90px);align-self:center}.photo #order{scroll-margin-top:0}
+@media(max-aspect-ratio:1/1){
+  .sh::after{background:linear-gradient(8deg,rgba(28,16,8,.9),rgba(28,16,8,.56) 42%,transparent 66%)}
+  .pt.s{font-size:1.16rem;white-space:normal;width:calc(100cqw - 210px);min-height:96px;display:flex;align-items:center}
+  .dial{right:14px;bottom:max(14px,env(safe-area-inset-bottom));width:158px;height:158px}.dial button{--r:55px;left:calc(50% - 22px);top:calc(50% - 22px);width:44px;height:44px;padding:2px}
+  .photo .order img{min-height:0;height:88vw}.photo .order>div{padding:40px var(--pad) 64px}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){.dial{bottom:8px;width:158px;height:158px}.dial button{--r:55px;left:calc(50% - 22px);top:calc(50% - 22px);width:44px;height:44px;padding:2px}}
